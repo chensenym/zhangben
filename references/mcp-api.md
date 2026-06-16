@@ -157,10 +157,8 @@ def call_zhangben(tool_name, arguments):
 7. `get_income_summary` — 收入汇总
 8. `get_liability_list` — 负债列表
 9. `expense` — 记录支出
-10. `get_income_expense_category` — 收支分类
+10. `get_category_list` — 获取分类列表
 11. `income` — 记录收入
 12. `get_transaction_list` — 交易记录
 13. `buy_asset` — 买入资产
 14. `get_expense_summary` — 支出汇总
-15. `send_message` — 给用户留言（每天最多3条）
-
