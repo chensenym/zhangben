@@ -59,7 +59,7 @@ expense(sub_category=20044, platform_id=101, amount=2000, currency="CNY", pay_mo
 
 ### 买入资产
 ```
-buy_asset(sub_type=1, price_code="600519", quantity=2, cost_unit_price=1268,
+buy_asset(sub_category=1, price_code="600519", quantity=2, cost_unit_price=1268,
           platform_id=1, from_platform_id=101, pay_currency="CNY")
 ```
 - `platform_id`: 存放平台(券商)，`from_platform_id`: 扣款平台(银行)，不传则同 platform_id
@@ -67,7 +67,7 @@ buy_asset(sub_type=1, price_code="600519", quantity=2, cost_unit_price=1268,
 
 ### 卖出资产
 ```
-sell_asset(sub_type=1, price_code="SH600519", platform_id=1, quantity=1,
+sell_asset(sub_category=1, price_code="SH600519", platform_id=1, quantity=1,
            sell_unit_price=1300, deposit_currency="CNY", to_platform_id=101)
 ```
 - price_code **最佳实践**: 用 `get_asset_list` 返回的格式(A股 `SH600519`，港股 `HK00700`)
@@ -75,13 +75,13 @@ sell_asset(sub_type=1, price_code="SH600519", platform_id=1, quantity=1,
 
 ### 借款/还款
 ```
-borrow(from_sub_type=46, from_platform_id=101, from_currency="CNY",
-       to_sub_type=21, to_platform_id=105, to_currency="CNY", quantity=100000)
-repay(from_sub_type=21, from_platform_id=101, from_currency="CNY",
-      to_sub_type=49, to_platform_id=101, to_currency="CNY", quantity=100)
+borrow(from_sub_category=46, from_platform_id=101, from_currency="CNY",
+       to_sub_category=21, to_platform_id=105, to_currency="CNY", quantity=100000)
+repay(from_sub_category=21, from_platform_id=101, from_currency="CNY",
+      to_sub_category=49, to_platform_id=101, to_currency="CNY", quantity=100)
 ```
-- borrow: from_sub_type=46(房贷)/47(车贷)/48(消费贷)/49(信用贷)，to_sub_type=**仅21(活期)**
-- repay: from_sub_type=**仅21(活期)**，to_sub_type=46/47/48/49
+- borrow: from_sub_category=46(房贷)/47(车贷)/48(消费贷)/49(信用贷)，to_sub_category=**仅21(活期)**
+- repay: from_sub_category=**仅21(活期)**，to_sub_category=46/47/48/49
 
 ### 查询工具
 | 工具 | 用途 | 关键提醒 |
@@ -93,7 +93,7 @@ repay(from_sub_type=21, from_platform_id=101, from_currency="CNY",
 | `get_income_summary` | 收入汇总 | 传 category 按二级汇总，不传按一级 |
 | `get_expense_summary` | 支出汇总 | 同上 |
 | `get_category_list` | 分类列表 | 可按 direction 过滤；每天刷新引用 |
-| `get_platform_list` | 平台列表 | 可按 sub_type 过滤；每天刷新引用 |
+| `get_platform_list` | 平台列表 | 可按 sub_category 过滤；每天刷新引用 |
 
 ## §4 重要提醒
 

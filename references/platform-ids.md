@@ -4,7 +4,7 @@
 
 平台通过 `type_mask` 区分类别：
 
-| type_mask | 类别 | sub_type |
+| type_mask | 类别 | sub_category |
 |-----------|------|----------|
 | 1055668607909892 | 银行 | — |
 | 6291470 | 券商 | — |
@@ -19,4 +19,4 @@
 
 每天**第一次**使用陶朱账本时，调用 `get_platform_list()` 获取最新平台列表并记住结果，当天后续使用直接引用。
 
-`get_platform_list` 支持按 `sub_type` 参数过滤（如只查银行或只查券商）。
+`get_platform_list` 支持按 `sub_category` 参数过滤（如只查银行或只查券商）。

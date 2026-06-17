@@ -9,9 +9,9 @@
 - 资产: `direction=3`，大类: 证券 / 房产 / 现金类 / 保险 / 贵金属 / 其他资产
 - 负债: `direction=4`，大类: 贷款
 
-## 资产子分类(sub_category或者sub_type)
+## 资产子分类(sub_category)
 
-| sub_category(sub_type) | 名称 | price_code 格式 |
+| sub_category | 名称 | price_code 格式 |
 |----------|------|----------------|
 | 1 | 股票 | 股票代码，如 `600519` |
 | 2 | 基金 | `F` + 基金代码，如 `F000051` |
