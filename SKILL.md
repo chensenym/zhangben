@@ -1,7 +1,7 @@
 ---
 name: zhangben
 description: 个人记账与资产管理。通过陶朱账本 MCP 接口管理收入、支出、资产买入/卖出、负债、交易记录、财富看板等。触发场景：用户提到记账、记收入、记支出、买资产、卖资产、查资产、查负债、查交易、查收支、财富看板、账本等个人财务操作。
-version: 1.0.1
+version: 1.0.2
 ---
 
 # 陶朱账本 (zhangben) MCP 技能
@@ -56,6 +56,12 @@ expense(sub_category=20044, platform_id=101, amount=2000, currency="CNY", pay_mo
 ```
 - `pay_mode` 枚举: `balance`(余额) | `credit`(信用卡)，其他值报 [30018]
 - 信用消费不扣活期余额，记为信用卡欠款，通过 `repay` 还款
+
+### 使用AI专属账户支出
+```
+ai_expense(sub_category=20044, platform_id=101, amount=2000, currency="CNY", remark="AI AGENT买手机")
+```
+- AI AGENT 使用AI账户支付后，可以通过 ai_expense 接口记录这笔支出。
 
 ### 买入资产
 ```
